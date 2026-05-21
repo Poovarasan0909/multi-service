@@ -1,0 +1,101 @@
+.request-log {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+}
+
+.log-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.log-header h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.clear-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease;
+}
+
+.clear-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.log-entries {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border-bottom: 1px solid #ecf0f1;
+  font-size: 0.85rem;
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-entry:hover {
+  background-color: #f9f9f9;
+}
+
+.timestamp {
+  color: #7f8c8d;
+  min-width: 80px;
+  font-weight: 500;
+}
+
+.service-badge {
+  display: flex;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.8rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.empty-message {
+  padding: 2rem;
+  text-align: center;
+  color: #95a5a6;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .request-log {
+    max-height: 400px;
+  }
+
+  .log-entry {
+    font-size: 0.8rem;
+  }
+}

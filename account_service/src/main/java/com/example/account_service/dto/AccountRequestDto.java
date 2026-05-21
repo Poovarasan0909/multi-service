@@ -17,7 +17,7 @@ public class AccountRequestDto {
     private String accountType; 
 
     // @DecimalMin(value = "0.0", message = "Balance cannot be negative")
-    private BigDecimal initialBalance;
+    private BigDecimal balance;
 
     private String status;
 

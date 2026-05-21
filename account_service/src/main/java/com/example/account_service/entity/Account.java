@@ -33,7 +33,7 @@ public class Account {
     @Column(name="account_number", nullable=false, unique=true, length=20)
     private String accountNumber;
 
-    @Column(name="customer_id", nullable=false)
+    @Column(name="customer_id", nullable=true)
     private Long customerId;
 
     @Column(name="balance", nullable=false, precision = 15, scale = 2)

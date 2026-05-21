@@ -9,6 +9,7 @@ import com.example.account_service.dto.AccountResponseDto;
 
 public interface AccountService {
     
+    List<AccountResponseDto> getAllAccounts();
     AccountResponseDto createAccount(AccountRequestDto request);
     AccountResponseDto getAccountById(Long id);
     AccountResponseDto getAccountByNumber(String accountNumber);

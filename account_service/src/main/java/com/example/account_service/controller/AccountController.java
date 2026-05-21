@@ -13,10 +13,16 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/accounts")
+@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class AccountController {
 
     private final AccountService accountService;
+
+    @GetMapping
+    public ResponseEntity<List<AccountResponseDto>> getAllAccounts() {
+        return ResponseEntity.ok(accountService.getAllAccounts());
+    }
 
     @PostMapping
     public ResponseEntity<AccountResponseDto> createAccount(@RequestBody AccountRequestDto request) {

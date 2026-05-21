@@ -21,13 +21,21 @@ public class AccountServiceImpl implements AccountService {
     private final AccountRepository accountRepository;
 
     @Override
+    public List<AccountResponseDto> getAllAccounts() {
+        return accountRepository.findAll()
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public AccountResponseDto createAccount(AccountRequestDto request) {
         String accountNumber = generateAccountNumber();
         Account account = Account.builder()
                                  .accountNumber(accountNumber)
                                  .customerId(request.getCustomerId())
                                  .accountType(request.getAccountType())
-                                 .balance(request.getInitialBalance())
+                                 .balance(request.getBalance())
                                  .status("ACTIVE")
                                  .build();    
         Account saved = accountRepository.save(account);
