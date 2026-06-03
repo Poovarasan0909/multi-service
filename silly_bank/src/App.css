@@ -73,9 +73,9 @@ body {
 .main-container {
   display: flex;
   flex: 1;
-  gap: 2rem;
+  gap: 1rem;
   padding: 2rem;
-  max-width: 85vw;
+  max-width: 99vw;
   width: 100%;
   margin: 0 auto;
 }
@@ -153,10 +153,10 @@ body {
   background-color: var(--warning-color);
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 3px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   transition: background-color 0.3s ease;
 }
 
@@ -168,10 +168,10 @@ body {
   background-color: var(--danger-color);
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 3px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   transition: background-color 0.3s ease;
 }
 

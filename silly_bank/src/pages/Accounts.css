@@ -1,14 +1,14 @@
 .accounts {
   background: white;
   border-radius: 8px;
-  padding: 2rem;
+  padding: 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .accounts h1 {
   color: #2c3e50;
-  margin-bottom: 2rem;
-  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
   border-bottom: 2px solid #ecf0f1;
   padding-bottom: 1rem;
 }
@@ -16,12 +16,12 @@
 .accounts-container {
   display: grid;
   grid-template-columns: 350px 1fr;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .form-section {
   background: #f5f7fa;
-  padding: 1.5rem;
+  padding: 1rem;
   border-radius: 8px;
   height: fit-content;
   border: 1px solid #ecf0f1;
@@ -99,7 +99,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
+  padding: 0.5rem;
   background: #f9f9f9;
   border: 1px solid #ecf0f1;
   border-radius: 8px;
@@ -132,9 +132,9 @@
 .account-type {
   background: #e8f4f8;
   color: #3498db;
-  padding: 0.4rem 0.8rem;
+  padding: 0.2rem 0.4rem;
   border-radius: 4px;
-  font-size: 0.85rem;
+  font-size: 0.65rem;
   font-weight: 600;
 }
 

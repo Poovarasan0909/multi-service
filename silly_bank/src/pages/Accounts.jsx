@@ -172,6 +172,7 @@ function Accounts() {
                       <span className="account-balance">${account.balance.toFixed(2)}</span>
                     </div>
                   </div>
+                  
                   <div className="account-actions">
                     <button
                       className="btn-edit"
