@@ -1,0 +1,32 @@
+Running Order =>
+Eureka → Config Server → account-service → transaction-service → api-gateway
+
+transaction service ========
+#spring.datasource.url=jdbc:postgresql://localhost:5432/trans_db
+#spring.datasource.username=postgres
+#spring.datasource.password=postgres
+#spring.datasource.driver-class-name=org.postgresql.Driver
+
+#spring.jpa.hibernate.ddl-auto=none
+#spring.jpa.show-sql=true
+#spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+#spring.liquibase.change-log=db/changelog/db.changelog-master.xml
+#spring.liquibase.enabled=true
+
+#server.port=8086
+
+account service -=====
+#spring.datasource.url=jdbc:postgresql://localhost:5432/acct_db
+#spring.datasource.username=postgres
+#spring.datasource.password=postgres
+#spring.datasource.driver-class-name=org.postgresql.Driver
+
+#spring.jpa.hibernate.ddl-auto=none
+#spring.jpa.show-sql=true
+#spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+#spring.liquibase.change-log=db/changelog/db.changelog-master.xml
+#spring.liquibase.enabled=true
+
+#server.port=8085
