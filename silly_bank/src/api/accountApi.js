@@ -1,5 +1,18 @@
 const ACCOUNT_API_URL = 'http://localhost:8085/api/accounts';
 
+export async function getAccountsByCustomerId(customerId) {
+  try {
+    const response = await fetch(`${ACCOUNT_API_URL}/customer/${customerId}`);
+    if (!response.ok) {
+      throw new Error(`Could not load accounts (HTTP ${response.status}).`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching customer accounts:', error);
+    throw error;
+  }
+}
+
 export async function getAccounts() {
   try {
     const response = await fetch(ACCOUNT_API_URL);
@@ -72,7 +85,7 @@ export async function deleteAccount(id) {
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    return await response.json();
+    return true;
   } catch (error) {
     console.error('Error deleting account:', error);
     throw error;

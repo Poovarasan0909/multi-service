@@ -4,17 +4,25 @@ import com.example.transaction_service.dto.TransactionRequestDto;
 import com.example.transaction_service.dto.TransactionResponseDto;
 import com.example.transaction_service.entity.Transaction;
 import com.example.transaction_service.exception.TransactionNotFoundException;
+import com.example.transaction_service.feignClient.AccountClient;
+import com.example.transaction_service.feignClient.AccountResponse;
 import com.example.transaction_service.repository.TransactionRepository;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class TransactionServiceImpl implements TransactionService {
 
     @Autowired
     private TransactionRepository transactionRepository;
+
+    private final AccountClient accountClient;
 
     @Override
     public TransactionResponseDto createTransaction(TransactionRequestDto requestDto) {
@@ -27,6 +35,11 @@ public class TransactionServiceImpl implements TransactionService {
                 .description(requestDto.getDescription())
                 .build();
 
+         AccountResponse account = accountClient.getAccountById(requestDto.getAccountId());
+         System.out.println("Account details: " + account);
+        if (account.balance().compareTo(requestDto.getAmount()) < 0) {
+           throw new IllegalArgumentException("Insufficient funds");
+        }
         Transaction savedTransaction = transactionRepository.save(transaction);
         return mapToResponseDto(savedTransaction);
     }
@@ -89,4 +102,6 @@ public class TransactionServiceImpl implements TransactionService {
                 .createdAt(transaction.getCreatedAt())
                 .build();
     }
+
+
 }
