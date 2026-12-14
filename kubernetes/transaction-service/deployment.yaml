@@ -1,0 +1,36 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transaction-service
+  namespace: banking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: transaction-service
+  template:
+    metadata:
+      labels:
+        app: transaction-service
+    spec:
+      containers:
+        - name: transaction-service
+          image: transaction-service:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8086
+          envFrom:
+            - configMapRef:
+                name: banking-config
+          env:
+            - name: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: postgres
+            - name: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: postgres

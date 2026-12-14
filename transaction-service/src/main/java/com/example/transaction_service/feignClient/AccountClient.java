@@ -7,7 +7,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.example.transaction_service.feignClient.fallbacks.AccountClientFallback;
 
 
-@FeignClient(name = "account-service", fallback = AccountClientFallback.class)
+@FeignClient(
+        name = "account-service",
+        url = "${services.account.url}",
+        fallback = AccountClientFallback.class)
 public interface AccountClient {
     
     @GetMapping("/api/accounts/{id}") 

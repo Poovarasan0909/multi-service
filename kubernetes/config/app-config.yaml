@@ -1,0 +1,9 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banking-config
+  namespace: banking
+data:
+  SPRING_PROFILES_ACTIVE: dev
+  SERVICES_ACCOUNT_URL: http://account-service:8085

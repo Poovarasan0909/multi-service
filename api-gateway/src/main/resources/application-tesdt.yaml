@@ -11,9 +11,8 @@ spring:
               lower-case-service-id: true
           routes:
             - id: account-service
-              uri: lb://ACCOUNT-SERVICE
-              predicates:
-                - Path=/api/accounts/**
+              uri: http://account-service:8085
+              predicates: Path=/api/accounts/**
             - id: transaction-service
               uri: lb://TRANSACTION-SERVICE
               predicates:

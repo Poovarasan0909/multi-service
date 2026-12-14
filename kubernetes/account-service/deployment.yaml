@@ -1,0 +1,36 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: account-service
+  namespace: banking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: account-service
+  template:
+    metadata:
+      labels:
+        app: account-service
+    spec:
+      containers:
+        - name: account-service
+          image: account-service:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          envFrom:
+            - configMapRef:
+                name: banking-config
+          env:
+            - name: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: postgres
+            - name: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: postgres
