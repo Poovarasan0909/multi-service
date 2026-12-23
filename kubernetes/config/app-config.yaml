@@ -6,4 +6,7 @@ metadata:
   namespace: banking
 data:
   SPRING_PROFILES_ACTIVE: dev
+
   SERVICES_ACCOUNT_URL: http://account-service:8085
+  SERVICES_TRANSACTION_URL: http://transaction-service:8086
+  SERVICES_AUTH_URL: http://auth-service:8087
