@@ -24,12 +24,19 @@ spec:
             - configMapRef:
                 name: banking-config
           env:
+            - name: SERVER_PORT
+              value: "8086"
+
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/trans_db
+
             - name: SPRING_DATASOURCE_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: database-secret
                   key: DB_USERNAME
-            - name: SPRING_DATASOURCE_USERNAME
+
+            - name: SPRING_DATASOURCE_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: database-secret

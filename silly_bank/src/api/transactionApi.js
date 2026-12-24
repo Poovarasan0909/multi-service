@@ -1,4 +1,4 @@
-const TRANSACTION_API_URL = 'http://localhost:8086/api/transactions';
+const TRANSACTION_API_URL =  `${import.meta.env.VITE_API_BASE_URL}/api/transactions`;
 
 export async function getTransactionsByAccountId(accountId) {
   try {

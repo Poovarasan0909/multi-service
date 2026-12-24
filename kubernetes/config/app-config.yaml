@@ -5,8 +5,14 @@ metadata:
   name: banking-config
   namespace: banking
 data:
-  SPRING_PROFILES_ACTIVE: dev
+  SPRING_PROFILES_ACTIVE: kubernetes
 
-  SERVICES_ACCOUNT_URL: http://account-service:8085
-  SERVICES_TRANSACTION_URL: http://transaction-service:8086
-  SERVICES_AUTH_URL: http://auth-service:8087
+  SERVICES_ACCOUNT_URL: "http://account-service:8085"
+  SERVICES_TRANSACTION_URL: "http://transaction-service:8086"
+  SERVICES_AUTH_URL: "http://auth-service:8087"
+
+  SPRING_LIQUIBASE_ENABLED: "true"
+  SPRING_LIQUIBASE_CHANGE_LOG: "classpath:/db/changelog/db.changelog-master.xml"
+
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "none"
+  SPRING_JPA_SHOW_SQL: "true"

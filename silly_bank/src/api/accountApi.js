@@ -1,4 +1,4 @@
-const ACCOUNT_API_URL = 'http://localhost:8085/api/accounts';
+const ACCOUNT_API_URL = `${import.meta.env.VITE_API_BASE_URL}/api/accounts`;
 
 export async function getAccountsByCustomerId(customerId) {
   try {
